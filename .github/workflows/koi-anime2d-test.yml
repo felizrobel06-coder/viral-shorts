@@ -1,5 +1,10 @@
 name: Koi Anime 2D visual test
 on:
+  push:
+    branches: [koi-anime2d-experiment]
+    paths:
+      - 'experiments/koi-anime2d-vecina/**'
+      - '.github/workflows/koi-anime2d-test.yml'
   workflow_dispatch:
 permissions:
   contents: read
