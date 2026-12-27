@@ -1,0 +1,123 @@
+{
+  "project": "koi-anime2d-vecina",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_duration_seconds": 25
+  },
+  "visual_style": {
+    "style": "anime 2D",
+    "linework": "clean expressive anime outlines",
+    "shading": "cel shading with soft painted backgrounds",
+    "camera": "dynamic cuts, pans and short impact shakes",
+    "motion_rule": "characters must visibly act; camera movement alone does not count as character animation",
+    "captions": "short Spanish captions, high contrast, lower safe zone"
+  },
+  "characters": {
+    "boy": {
+      "identity": "black cap, black hair, large dark eyes, pink heart-pattern shirt, black trousers, backpack",
+      "continuity": "same face, cap, outfit and proportions in every shot"
+    },
+    "neighbor": {
+      "identity": "dark warm skin, tousled silver-white hair, gray-blue eyes, white towel wrap",
+      "continuity": "same face, hairstyle, skin tone and towel in every shot",
+      "safety": "towel remains securely wrapped; no nudity, slipping towel, or sexualized camera framing"
+    }
+  },
+  "scenes": [
+    {
+      "id": "door-hook",
+      "start": 0.0,
+      "end": 2.8,
+      "narration": "Mi vecina apareció en la puerta envuelta en una toalla… y me pidió un favor.",
+      "framing": "medium two-shot, doorway",
+      "action": "Door swings open; neighbor steps into the doorway and raises one hand to get his attention. Boy turns toward her, startled. Hair tips and towel edge move subtly.",
+      "expression": {"boy": "surprised", "neighbor": "annoyed-neutral"},
+      "camera_motion": "quick push-in after door opens"
+    },
+    {
+      "id": "wrong-assumption",
+      "start": 2.8,
+      "end": 5.0,
+      "narration": "Yo pensé que necesitaba ayuda para cargar algo.",
+      "framing": "boy close-up then over-shoulder",
+      "action": "Boy points at himself, then glances toward a heavy laundry basket beside the door. Neighbor gives him a flat unimpressed stare.",
+      "expression": {"boy": "confused", "neighbor": "deadpan"},
+      "camera_motion": "short cut-in to boy's face, then rack focus to basket"
+    },
+    {
+      "id": "towel-impact",
+      "start": 5.0,
+      "end": 7.4,
+      "narration": "Pero me lanzó otra toalla directo a la cara.",
+      "framing": "wide action shot",
+      "action": "Neighbor visibly swings her arm; a folded towel leaves her hand, travels across the frame in a clear arc, hits the boy's face, and drops. Boy recoils one step. The towel must be visible throughout its flight and landing.",
+      "expression": {"boy": "shocked", "neighbor": "irritated"},
+      "camera_motion": "follow the towel, then one brief impact shake"
+    },
+    {
+      "id": "hair-dryer-explain",
+      "start": 7.4,
+      "end": 10.2,
+      "narration": "—¡Es para secarme el pelo, genio!",
+      "framing": "medium close-up",
+      "action": "Neighbor points at her wet hair, then at a hair dryer on a nearby table. Boy lowers the towel from his face and looks embarrassed.",
+      "expression": {"boy": "embarrassed", "neighbor": "angry"},
+      "camera_motion": "small lateral slide toward the dryer"
+    },
+    {
+      "id": "the-instruction",
+      "start": 10.2,
+      "end": 13.1,
+      "narration": "Entonces vio el secador en mis manos y dijo: —No pares hasta que quede perfecto.",
+      "framing": "two-shot, medium",
+      "action": "Boy picks up the hair dryer and checks the cable. Neighbor sits on a chair, points at her hair, then folds her arms with a demanding expression. Dryer remains clearly visible in his hand.",
+      "expression": {"boy": "nervous", "neighbor": "stern"},
+      "camera_motion": "slow push-in, slight tilt for comedic tension"
+    },
+    {
+      "id": "wind-chaos",
+      "start": 13.1,
+      "end": 18.6,
+      "narration": "El problema fue que lo encendí… y el aire le levantó todo el cabello como si hubiera un huracán.",
+      "framing": "dynamic medium shot",
+      "action": "Boy presses the dryer switch; visible air streaks travel toward the neighbor. Her hair strands and loose towel ends flutter dramatically while the towel stays secured. She leans back and squints; boy struggles to control the dryer.",
+      "expression": {"boy": "panicked", "neighbor": "furious-surprised"},
+      "camera_motion": "gentle handheld drift, then a short comedic shake"
+    },
+    {
+      "id": "silent-stare",
+      "start": 18.6,
+      "end": 21.7,
+      "narration": "Me miró en silencio, señaló el enchufe y dijo: —Ahora arregla el desastre que hiciste.",
+      "framing": "neighbor close-up then two-shot",
+      "action": "Neighbor's hair settles in several visible beats. She slowly turns her eyes toward the boy, points at the unplugged cable, and raises one eyebrow. Boy freezes, then sheepishly lowers the dryer.",
+      "expression": {"boy": "guilty", "neighbor": "cold-annoyed"},
+      "camera_motion": "slow dramatic push-in, hold only for the punchline"
+    },
+    {
+      "id": "cta",
+      "start": 21.7,
+      "end": 25.0,
+      "narration": "¿Tú habrías salido corriendo o te quedabas a ayudar?",
+      "framing": "balanced two-shot",
+      "action": "Boy takes one cautious step toward the exit; neighbor points back at the chair. He stops, looks at camera, and gives an awkward nervous smile. Neighbor remains unimpressed.",
+      "expression": {"boy": "nervous-smile", "neighbor": "deadpan"},
+      "camera_motion": "quick pull-back ending on both characters"
+    }
+  ],
+  "validation": {
+    "every_narration_line_has_matching_visible_action": true,
+    "all_props_visible_when_referenced": ["door", "laundry basket", "thrown towel", "hair dryer", "power cable", "chair"],
+    "minimum_character_motion_per_scene": ["body pose change", "head or eye movement", "facial expression change"],
+    "reject_if": [
+      "a narrated object is missing",
+      "an action is implied only by a caption",
+      "a character is replaced by a still image with camera zoom",
+      "character design drifts between scenes",
+      "the towel becomes loose or exposes the character"
+    ]
+  }
+}
