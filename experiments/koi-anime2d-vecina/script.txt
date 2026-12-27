@@ -1,0 +1,19 @@
+<excited>Mi vecina apareció en la puerta envuelta en una toalla… y me pidió un favor.</excited>
+
+<confused>Yo pensé que necesitaba ayuda para cargar algo.</confused>
+
+<annoyed>Pero me lanzó otra toalla directo a la cara.</annoyed>
+
+<deadpan>—¡Es para secarme el pelo, genio!</deadpan>
+
+<nervous>Entonces vio el secador en mis manos y dijo:</nervous>
+
+<teasing>—No pares hasta que quede perfecto.</teasing>
+
+<panicked>El problema fue que lo encendí… y el aire le levantó todo el cabello como si hubiera un huracán.</panicked>
+
+<laughing>Me miró en silencio, señaló el enchufe y dijo:</laughing>
+
+<annoyed>—Ahora arregla el desastre que hiciste.</annoyed>
+
+<curious>¿Tú habrías salido corriendo o te quedabas a ayudar?</curious>
