@@ -1,0 +1,39 @@
+name: Koi Anime 2D visual test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: koi-anime2d-experiment
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m pip install --upgrade edge-tts
+      - name: Generate Spanish narration
+        working-directory: experiments/koi-anime2d-vecina
+        run: |
+          edge-tts --voice es-MX-JorgeNeural --rate=+8% --text "Mi vecina apareció en la puerta envuelta en una toalla y me pidió un favor. Yo pensé que necesitaba ayuda para cargar algo. Pero me lanzó otra toalla directo a la cara. ¡Es para secarme el pelo, genio! Entonces vio el secador en mis manos y dijo: no pares hasta que quede perfecto. El problema fue que lo encendí y el aire le levantó todo el cabello como si hubiera un huracán. Me miró en silencio, señaló el enchufe y dijo: ahora arregla el desastre que hiciste. ¿Tú habrías salido corriendo o te quedabas a ayudar?" --write-media narration.mp3
+      - name: Render anime 2D test
+        working-directory: experiments/koi-anime2d-vecina
+        run: node render.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: koi-anime2d-visual-test
+          path: experiments/koi-anime2d-vecina/output/koi-anime2d-test.mp4
+          retention-days: 7
