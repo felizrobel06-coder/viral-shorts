@@ -1,0 +1,28 @@
+name: Koi Studio — generate one character sheet
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  character-sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: koi-anime2d-experiment
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fal client
+        run: python -m pip install --disable-pip-version-check fal-client
+      - name: Generate one character sheet
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: python studio/scripts/generate_character_sheet.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: koi-character-sheet-vecina
+          path: output/character-sheet-vecina.png
+          retention-days: 7
