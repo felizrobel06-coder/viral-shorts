@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Koi Anime Studio Asset Manifest",
+  "type": "object",
+  "required": ["project_id", "characters", "shots"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "reference_image"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "reference_image": { "type": "string" },
+          "approved": { "type": "boolean", "default": false },
+          "continuity_notes": { "type": "string" }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "dialogue", "action", "storyboard_image", "duration_seconds"],
+        "properties": {
+          "id": { "type": "string" },
+          "dialogue": { "type": "string" },
+          "action": { "type": "string" },
+          "characters": { "type": "array", "items": { "type": "string" } },
+          "props": { "type": "array", "items": { "type": "string" } },
+          "location": { "type": "string" },
+          "camera": { "type": "string" },
+          "motion_prompt": { "type": "string" },
+          "storyboard_image": { "type": "string" },
+          "video_clip": { "type": "string" },
+          "duration_seconds": { "type": "number", "minimum": 0.5 },
+          "approved": { "type": "boolean", "default": false }
+        }
+      }
+    }
+  }
+}
