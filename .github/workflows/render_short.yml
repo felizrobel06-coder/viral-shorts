@@ -1,0 +1,89 @@
+name: Render Short Blender (Headless CPU)
+
+on:
+  workflow_dispatch:
+    inputs:
+      short_folder:
+        description: "Carpeta del Short dentro del repo"
+        required: true
+        default: "short_02_gravedad"
+      script_name:
+        description: "Script Python de Blender"
+        required: true
+        default: "build_short_gravedad.py"
+      audio_name:
+        description: "Archivo de audio (voz + SFX)"
+        required: true
+        default: "short_02_gravedad_voz_y_sfx.wav"
+      mode:
+        description: "preview (10 frames) o full"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview
+          - full
+      samples:
+        description: "Muestras EEVEE"
+        required: true
+        default: "2"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias de Blender y FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libglib2.0-0 libegl1 ffmpeg
+
+      - name: Instalar Blender 4.2.3 (cacheado)
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: /tmp/blender-4.2.3-linux-x64
+          key: blender-4.2.3-linux-x64
+
+      - name: Descargar Blender si no está en caché
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          wget -q https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz -O /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/
+          rm /tmp/blender.tar.xz
+
+      - name: Ejecutar Blender headless
+        env:
+          SHORT_DIR: ${{ github.event.inputs.short_folder }}
+          SCRIPT: ${{ github.event.inputs.script_name }}
+          MODE: ${{ github.event.inputs.mode }}
+          SAMPLES: ${{ github.event.inputs.samples }}
+        run: |
+          xvfb-run -a -s "-screen 0 1280x1920x24" \
+            /tmp/blender-4.2.3-linux-x64/blender --background \
+            --python "${SHORT_DIR}/${SCRIPT}" \
+            -- --mode "${MODE}" --samples "${SAMPLES}"
+
+      - name: Unir frames en MP4 (solo en modo full)
+        if: ${{ github.event.inputs.mode == 'full' }}
+        env:
+          SHORT_DIR: ${{ github.event.inputs.short_folder }}
+          AUDIO: ${{ github.event.inputs.audio_name }}
+        run: |
+          ffmpeg -y -framerate 12 -i "${SHORT_DIR}/frames/%04d.png" \
+            -i "${SHORT_DIR}/${AUDIO}" \
+            -r 24 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest \
+            "${SHORT_DIR}/short_final_9x16.mp4"
+
+      - name: Subir resultado descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.inputs.short_folder }}-${{ github.event.inputs.mode }}
+          path: |
+            ${{ github.event.inputs.short_folder }}/frames_preview/*.png
+            ${{ github.event.inputs.short_folder }}/short_final_9x16.mp4
+            ${{ github.event.inputs.short_folder }}/render_stats.txt
+          retention-days: 7
